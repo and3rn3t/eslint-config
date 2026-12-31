@@ -40,7 +40,7 @@ const hookRules = Object.fromEntries(
 
 /** The shared React + TypeScript flat config (spread-ready array). */
 export const react = tseslint.config(
-  { ignores: ['dist', 'build', 'coverage', 'node_modules', '.wrangler'] },
+  { ignores: ['dist', 'build', 'coverage', 'node_modules', '.wrangler', '.cloudflare'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

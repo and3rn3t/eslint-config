@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `.cloudflare` to the default ignores: `cf`, Cloudflare's CLI, writes its build output there.
+
 ## [0.4.0] - 2026-11-05
 
 ### Added
