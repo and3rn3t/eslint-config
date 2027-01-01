@@ -1,0 +1,5 @@
+{
+  "extends": "@and3rn3t/eslint-config/tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "files": ["app.ts"]
+}

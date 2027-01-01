@@ -42,13 +42,15 @@
   },
   "scripts": {
     "lint": "eslint index.js",
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test",
     "prepare": "husky 2>/dev/null || true"
   },
   "peerDependencies": {
     "eslint": "^10.0.0",
-    "typescript": ">=5.7",
     "prettier": "^3.0.0",
-    "prettier-plugin-tailwindcss": ">=0.6"
+    "prettier-plugin-tailwindcss": ">=0.6",
+    "typescript": ">=5.7"
   },
   "peerDependenciesMeta": {
     "typescript": {
@@ -72,6 +74,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "eslint": "^10.13.0"
+    "eslint": "^10.13.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "~6.0.3"
   }
 }

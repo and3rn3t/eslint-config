@@ -87,80 +87,36 @@ export default { ...base, semi: false }
 them, so they always stay in the repo. Stricter flags (`noUnusedLocals`,
 `noUncheckedIndexedAccess`, `verbatimModuleSyntax`) are per-repo opt-ins.
 
-## Local (unpublished) linking via `file:`
-
-Until this package is published to a registry, consumers reference it as
-`"@and3rn3t/eslint-config": "file:../eslint-config"`. npm symlinks it, and because
-of that symlink Node resolves the config's own imports (`@eslint/js`, the plugins)
-from **this** folder — so run install here once so it has its own `node_modules`:
-
-```sh
-cd eslint-config && npm install
-```
-
-That pulls in the plugins plus `eslint`/`typescript` (transitive peers). Then the
-consumer's `npm run lint` resolves everything. **Publishing to a registry removes
-this step** — registry installs are copied (not symlinked) and resolve against the
-consumer's `node_modules` normally.
-
 ## What's in it
 
 - `@eslint/js` recommended + `typescript-eslint` recommended
 - `react-hooks` + `react-refresh` (recommended), applied to `**/*.{ts,tsx}`
 - `react-refresh/only-export-components` warn; `no-unused-vars` warn with the `^_` ignore pattern
-- Ignores `dist`, `build`, `coverage`, `node_modules`
+- Ignores `dist`, `build`, `coverage`, `node_modules`, `.wrangler`, `.cloudflare`
 
 This is the **common base** across the React/TS repos. It intentionally omits
-`eslint-plugin-react` (only flipper used it). Repos that need extra rules, plugins
+`eslint-plugin-react`. Repos that need extra rules, plugins
 (e.g. `jsx-a11y`), or file contexts extend it: `export default [...and3rn3t, …]`.
+
+## Tests
+
+`npm test` loads the package by its own name, as a repo does, and checks:
+
+- a good file gets no message, and a bad one gets exactly the expected list, with at least one rule from each plugin and its severity
+- the Prettier bases format, and TypeScript accepts the tsconfig
+- every exported file is in the package
+
+They run on each pull request. Renovate merges updates of the plugins once they are green, so a plugin that changes its rules stops there.
 
 ## Publishing (public npm)
 
-Configured for the public npm registry (`publishConfig.access: public`).
-`main`/`exports`/`files` ship `index.js`, `prettier.js`, `prettier-tailwind.js` and `tsconfig.json`. Provenance is added by the CI
-workflow (it can't be generated from a local publish).
+Bump the version, push a `vX.Y.Z` tag and cut a GitHub Release. `.github/workflows/publish.yml` lints, tests and publishes, and nothing is published when a test fails. It signs in with npm **trusted publishing** (OIDC), so there is no token to rotate. Renovate then opens a pull request in each repo that uses the package.
 
-**First publish (manual, one time):**
+## Who uses it
 
-1. Create/sign in to an npmjs.com account and make sure the **`@and3rn3t` scope**
-   exists (create a free org named `and3rn3t` on npm, or use your username if it's
-   `and3rn3t`).
-2. Create the GitHub repo `and3rn3t/eslint-config` and push this folder to it
-   (the `repository` field + provenance require the repo to exist), including the
-   committed `package-lock.json`.
-3. From this folder: `npm login`, then `npm publish`. (`--access public` is already
-   in `publishConfig`, so a plain `npm publish` works.)
+guess, homehub, jonah, net-traffic, print, swim-tracker and vigil, all on `^0.4.0` with ESLint 10.
 
-**Ongoing (automated):** `.github/workflows/publish.yml` publishes to npm on every
-GitHub Release, authenticating with npm **trusted publishing** (OIDC) — the
-package's npmjs.com settings trust `and3rn3t/eslint-config` + `publish.yml`, so
-there is no token to rotate. Publishing = bump the version, push a `vX.Y.Z` tag,
-and cut a Release. Renovate then opens bump PRs in consumer repos.
-
-**After the first publish**, switch each consumer from the local link to the
-registry version: replace `"@and3rn3t/eslint-config": "file:../eslint-config"` with
-`"@and3rn3t/eslint-config": "^0.1.0"` and `npm install`.
-
-## Rollout order
-
-Adopted so far: **flipper, huggingface, jonah** on `^0.2.0` (eslint 9), and
-**fastlane** (PR #64). Moving them to 0.3.0 means bumping `eslint` to `^10` in the
-same PR — jonah lints clean under 0.3.0 with no changes.
-
-Deliberately **not** adopted:
-
-- **homehub** — on eslint 10 / react-hooks 7, so it can adopt 0.3.0 directly; keep
-  its local `no-explicit-any: warn` override (33 `any`s in `src/`).
-- **guess** — react-hooks 7 + `jsx-a11y` + multi-context Worker/script/ui overrides.
-- **health** — type-aware (`projectService`, `no-floating-promises`) + `jsx-a11y`;
-  its config is the sophisticated one others could learn from.
-- **and3rn3t** — plain JS + Cloudflare Worker portfolio (no React/TS); uses
-  `eslint-config-prettier`. This React/TS config doesn't apply.
-
-**Next step:** publish 0.3.0 (cut a `v0.3.0` GitHub Release — `publish.yml` does
-the rest), then adopt it in homehub and net-traffic (eslint 10 already; keep their
-`no-explicit-any: warn` overrides) and move flipper, huggingface, jonah and
-fastlane from eslint 9 to 10 alongside the bump.
+and3rn3t, fastlane and health have a config of their own.
 
 ## License
 
