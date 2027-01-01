@@ -28,11 +28,11 @@ test('bad code gets exactly these, from each plugin, as warning or error', async
   assert.deepEqual(await lint('bad.tsx'), [
     [3, 'react-refresh/only-export-components', WARN],
     [5, '@typescript-eslint/no-explicit-any', ERROR],
-    [7, '@typescript-eslint/no-unused-vars', WARN],
-    [8, 'no-debugger', ERROR],
-    [10, 'react-hooks/set-state-in-effect', WARN],
-    [14, 'react-hooks/exhaustive-deps', WARN],
-    [16, 'react-hooks/rules-of-hooks', ERROR],
+    [5, '@typescript-eslint/no-unused-vars', WARN],
+    [7, 'no-debugger', ERROR],
+    [9, 'react-hooks/set-state-in-effect', WARN],
+    [13, 'react-hooks/exhaustive-deps', WARN],
+    [15, 'react-hooks/rules-of-hooks', ERROR],
   ]))
 
 test('of the react-hooks rules, only rules-of-hooks can fail a build', async () => {
