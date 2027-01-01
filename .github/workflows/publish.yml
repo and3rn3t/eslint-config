@@ -32,6 +32,9 @@ jobs:
       # Trusted publishing (OIDC) needs npm >= 11.5.1.
       - run: npm install -g npm@^11.5.1
       - run: npm ci
+      - run: npm run lint
+      # Repos take a new version by themselves, so nothing untested may leave.
+      - run: npm test
       - run: npm publish --provenance
         env:
           # Logs the OIDC token exchange, so a trusted-publishing mismatch is diagnosable.

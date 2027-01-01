@@ -22,7 +22,7 @@ cd YOUR_REPO
 npm install        # TODO: Replace with your install command
 
 # Run tests
-npm test           # TODO: Replace with your test command
+npm test
 
 # Start development server
 npm run dev        # TODO: Replace with your dev command
@@ -82,7 +82,7 @@ This project uses shared code style guidelines enforced through:
 Run the linter before submitting:
 
 ```bash
-npm run lint       # TODO: Replace with your lint command
+npm run lint
 ```
 
 ## Testing
@@ -92,7 +92,7 @@ All new code should include tests. Follow the patterns documented in:
 - [Testing instructions](.github/instructions/testing.instructions.md) — Unit test patterns and conventions
 
 ```bash
-npm test           # TODO: Replace with your test command
+npm test
 ```
 
 ## AI-Assisted Development
