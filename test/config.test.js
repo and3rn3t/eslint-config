@@ -27,8 +27,8 @@ test('good code gets no message', async () => assert.deepEqual(await lint('good.
 test('bad code gets exactly these, from each plugin, as warning or error', async () =>
   assert.deepEqual(await lint('bad.tsx'), [
     [3, 'react-refresh/only-export-components', WARN],
+    [3, '@typescript-eslint/no-unused-vars', WARN],
     [5, '@typescript-eslint/no-explicit-any', ERROR],
-    [5, '@typescript-eslint/no-unused-vars', WARN],
     [7, 'no-debugger', ERROR],
     [9, 'react-hooks/set-state-in-effect', WARN],
     [13, 'react-hooks/exhaustive-deps', WARN],

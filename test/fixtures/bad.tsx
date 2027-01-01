@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-export const notAComponent = () => 1
+export const notAComponent = (unused?: string) => 1
 
-export function Broken({ id, data }: { id: string; data: any }, unused?: string) {
+export function Broken({ id, data }: { id: string; data: any }) {
   const [value, setValue] = useState(0)
   debugger
   useEffect(() => {
